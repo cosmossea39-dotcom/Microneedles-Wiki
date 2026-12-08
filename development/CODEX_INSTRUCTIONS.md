@@ -54,4 +54,111 @@
 
 | 编号 | 日期 | 任务类型 | 状态 | 备注 |
 | --- | --- | --- | --- | --- |
-| 待填写 | 待填写 | 待填写 | 待确定 | 待填写 |
+| CX-20261208-01 | 2026-12-08 | 开发 | 已完成 | Cover 首屏实现与本地验证 |
+| CX-20261208-02 | 2026-12-08 | 重构/整合 | 已完成 | 使用新版单文件原型替换旧 Cover |
+
+## CX-20261208-01
+
+- 日期：2026-12-08
+- 操作人/代理：Codex
+- 任务类型：开发
+- 关联文件：`index.html`、`css/main.css`、`js/main.js`
+
+### 用户目标
+
+开发 Microneedles Wiki 的第一个页面 Cover，视觉方向为 Scientific Editorial × Abstract Visual Design，仅保留极简标题、副标题和 EXPLORE 按钮，并实现淡入、hover 和淡出过渡。
+
+### 范围与约束
+
+- 只实现 Cover，不开发 Introduction 或分类页面。
+- 不生成科学内容、参考文献或外部素材。
+- 不下载或生成图片。
+- 不引入第三方依赖。
+- 不推送 GitHub。
+- 明确不执行的事项：Introduction 开发、微针分类页、科学正文、外部图片搜集、GitHub Pages 部署。
+
+### 执行步骤
+
+1. 检查现有目录、Git 状态和参考图文件。
+2. 提取参考图尺寸、主色和左右亮度关系。
+3. 编写 Cover 的 HTML、CSS 和 JavaScript。
+4. 进行静态检查、无头浏览器渲染、点击交互、移动端视口和减少动态效果验证。
+5. 更新 README、设计决策、开发日志和测试报告。
+
+### 实际结果
+
+- 创建：`css/main.css`、`js/main.js`
+- 修改：`index.html`、`README.md`、`design/DESIGN_DECISIONS.md`、`development/DEVELOPMENT_LOG.md`、`development/CODEX_INSTRUCTIONS.md`、`development/TEST_REPORT.md`
+- 删除：无
+- 外部操作：无
+
+### 验证
+
+- 检查方式：静态扫描、Node `--check`、Edge 无头渲染、CDP 点击模拟、截图像素分析。
+- 实际结果：静态检查通过；页面渲染与点击交互通过；桌面和移动端截图生成成功；减少动态效果下过渡时长为 `0s`。
+
+### 未完成或待确认
+
+- 真实 Introduction 页面尚未开发，EXPLORE 当前进入临时占位状态。
+- 未做人工目视检查、高对比度与 200% 缩放验证。
+- 未推送 GitHub，等待用户检查确认。
+
+## CX-20261208-02
+
+- 日期：2026-12-08
+- 操作人/代理：Codex
+- 任务类型：重构/整合
+- 关联文件：`index.html`
+
+### 用户目标
+
+彻底清理旧版 Cover，并将用户提供的重建原型整合为项目正式 Cover。
+
+### 范围与约束
+
+- 原型是唯一认可的视觉实现。
+- 保留内嵌图片及原始构图。
+- 不开发其他页面，不推送 GitHub。
+- 不删除项目文档或设计参考图。
+
+### 执行步骤
+
+1. 检查 Git 状态、项目结构、HTML 数量和旧文件引用。
+2. 列出并确认旧 Cover 专用文件。
+3. 将旧入口备份到临时目录，替换为原型 `index.html`。
+4. 删除旧 Cover CSS、JS 和 SVG。
+5. 进行桌面、移动、图片、按钮和动画验证。
+6. 更新项目记录。
+
+### 实际结果
+
+- 修改：`index.html`
+- 删除：`css/main.css`、`js/main.js`、`assets/illustrations/cover-microneedle.svg`
+- 保留：`design/references/cover-reference.png`、项目文档和其他目录
+- 外部操作：无，未推送 GitHub
+
+### 验证
+
+- 正式入口与原型文件 SHA-256 一致。
+- 内嵌 PNG 正常加载。
+- Explore 点击、淡出、hash 和自定义事件均生效。
+- 390px 视口无横向溢出。
+
+### 未完成或待确认
+
+- 移动端较大的上下留白是当前原型设计，等待用户验收。
+- 未推送 GitHub。
+
+## CX-20261208-03
+
+- 日期：2026-12-08
+- 任务类型：响应式设计
+- 关联文件：`index.html`
+- 状态：已完成，等待验收
+
+### 实际结果
+
+- 桌面结构未重做。
+- 竖屏移动端改为顶部 HTML 文案、中部右侧微针裁切图、底部按钮。
+- 手机横屏改为满屏横向构图。
+- 未推送 GitHub。
