@@ -1,0 +1,247 @@
+.references-page {
+  --refs-ink: #294b39;
+  --refs-ink-soft: #607468;
+  --refs-sage: #6f8c69;
+  --refs-line: rgba(65, 94, 75, 0.18);
+  width: min(92vw, 80rem);
+  margin-inline: auto;
+  padding: clamp(7rem, 12vh, 9.5rem) 0 clamp(3.5rem, 7vw, 6rem);
+}
+
+.refs-header {
+  padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--refs-ink);
+}
+
+.refs-eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--refs-ink-soft);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+}
+
+.refs-title {
+  max-width: 12ch;
+  margin: 0;
+  color: var(--refs-ink);
+  font-size: clamp(3.2rem, 7vw, 6.8rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+.refs-subtitle {
+  max-width: 36rem;
+  margin: 1rem 0 0;
+  color: var(--refs-ink-soft);
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  line-height: 1.55;
+}
+
+.refs-sections {
+  display: grid;
+  gap: clamp(3.2rem, 6vw, 5.5rem);
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+}
+
+.refs-section {
+  scroll-margin-top: 6.5rem;
+}
+
+.refs-section__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--refs-line);
+}
+
+.refs-section__header h2 {
+  margin: 0;
+  color: var(--refs-ink);
+  font-size: clamp(1.65rem, 2.8vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.refs-section__header > p {
+  margin: 0;
+  color: var(--refs-ink-soft);
+  font-size: 0.63rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.refs-list {
+  counter-reset: reference;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.refs-entry {
+  counter-increment: reference;
+  padding: clamp(1.15rem, 2.2vw, 1.65rem) 0;
+  border-bottom: 1px solid var(--refs-line);
+}
+
+.refs-entry__citation {
+  position: relative;
+  max-width: 68rem;
+  margin: 0;
+  padding-left: 3.15rem;
+  color: var(--refs-ink-soft);
+  font-family: var(--font-serif);
+  font-size: clamp(0.9rem, 1.04vw, 1rem);
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+}
+
+.refs-entry__citation::before {
+  content: counter(reference, decimal-leading-zero);
+  position: absolute;
+  top: 0.24em;
+  left: 0;
+  color: var(--refs-ink);
+  font-family: var(--font-sans);
+  font-size: 0.63rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+}
+
+.refs-entry__citation em {
+  color: var(--refs-ink);
+}
+
+.refs-entry__citation a,
+.refs-images a {
+  color: var(--refs-ink);
+  font-family: var(--font-sans);
+  font-size: 0.82em;
+  font-weight: 500;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  overflow-wrap: anywhere;
+}
+
+.refs-images a {
+  white-space: nowrap;
+}
+
+.refs-entry__citation a:hover,
+.refs-entry__citation a:focus-visible,
+.refs-images a:hover,
+.refs-images a:focus-visible {
+  color: var(--refs-sage);
+}
+
+.refs-entry__citation a:focus-visible,
+.refs-images a:focus-visible {
+  outline: 2px solid var(--refs-ink);
+  outline-offset: 3px;
+}
+
+.refs-images {
+  margin: 0;
+}
+
+.refs-images > div {
+  display: grid;
+  grid-template-columns: minmax(10rem, 0.28fr) minmax(0, 1fr);
+  gap: clamp(1.2rem, 4vw, 4rem);
+  padding: clamp(1.05rem, 2vw, 1.45rem) 0;
+  border-bottom: 1px solid var(--refs-line);
+}
+
+.refs-images dt {
+  margin: 0;
+  color: var(--refs-ink);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.55;
+}
+
+.refs-images dd {
+  max-width: 57rem;
+  margin: 0;
+  color: var(--refs-ink-soft);
+  font-family: var(--font-serif);
+  font-size: clamp(0.88rem, 1vw, 0.96rem);
+  line-height: 1.75;
+}
+
+.credit-citation {
+  display: block;
+  margin-top: 0.38rem;
+  color: var(--refs-ink);
+  font-style: italic;
+}
+
+.refs-pager {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--refs-line);
+}
+
+@media (max-width: 760px) {
+  .references-page {
+    width: min(91vw, 80rem);
+    padding-top: 6.2rem;
+  }
+
+  .refs-title {
+    font-size: clamp(2.8rem, 12vw, 4.3rem);
+  }
+
+  .refs-entry__citation {
+    padding-left: 2.4rem;
+  }
+
+  .refs-images > div {
+    grid-template-columns: 1fr;
+    gap: 0.38rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .references-page {
+    width: min(92vw, 80rem);
+    padding-top: 5.8rem;
+  }
+
+  .refs-title {
+    font-size: clamp(2.55rem, 13.5vw, 3.55rem);
+  }
+
+  .refs-section__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.32rem;
+  }
+
+  .refs-entry__citation {
+    padding-left: 0;
+    padding-top: 1.25rem;
+  }
+
+  .refs-entry__citation::before {
+    top: 0;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .refs-entry__citation a,
+  .refs-images a {
+    transition: none;
+  }
+}
