@@ -33,19 +33,19 @@
     circular: {
       label: "圆形腔体",
       shortName: "圆形腔体",
-      image: "assets/needle-design/cavity-circular.png",
+      image: "assets/needle-design/cavity-circular.webp",
       mask: "url(#nd-material-mask-circular)"
     },
     square: {
       label: "方形腔体",
       shortName: "方形腔体",
-      image: "assets/needle-design/cavity-square.png",
+      image: "assets/needle-design/cavity-square.webp",
       mask: "url(#nd-material-mask-square)"
     },
     rectangular: {
       label: "长方形腔体",
       shortName: "长方形腔体",
-      image: "assets/needle-design/cavity-rectangular.png",
+      image: "assets/needle-design/cavity-rectangular.webp",
       mask: "url(#nd-material-mask-rectangular)"
     }
   };

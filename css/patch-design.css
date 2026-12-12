@@ -1269,8 +1269,7 @@
 }
 
 .pd-lightbox::backdrop {
-  background: rgba(22, 38, 30, 0.76);
-  backdrop-filter: blur(4px);
+  background: rgba(22, 38, 30, 0.86);
 }
 
 .pd-lightbox__surface {

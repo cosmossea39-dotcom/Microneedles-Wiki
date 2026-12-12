@@ -110,11 +110,10 @@
   overscroll-behavior: contain;
   border: 1px solid rgba(41, 75, 57, 0.08);
   border-radius: 0.75rem;
-  background: rgba(255, 253, 248, 0.97);
+  background: rgba(255, 253, 248, 0.99);
   box-shadow:
     0 1rem 2.8rem rgba(41, 75, 57, 0.14),
     0 0.2rem 0.7rem rgba(41, 75, 57, 0.06);
-  backdrop-filter: blur(12px);
   scrollbar-gutter: stable;
 }
 

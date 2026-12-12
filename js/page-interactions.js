@@ -36,6 +36,150 @@
 
   document.querySelectorAll(".image-frame img").forEach(attachImageFallback);
 
+  var viewSequence = [
+    "oral",
+    "transdermal",
+    "injection",
+    "what-are",
+    "crossing-barrier",
+    "types",
+    "structure",
+    "needle-design",
+    "patch-design",
+    "functional-integration",
+    "case-study",
+    "references"
+  ];
+  var prefetchedImages = Object.create(null);
+  var prefetchQueue = [];
+  var prefetchScheduled = false;
+
+  function collectImageUrls(scope) {
+    var urls = [];
+
+    if (!scope) {
+      return urls;
+    }
+
+    scope.querySelectorAll("img[src]").forEach(function (image) {
+      urls.push(image.getAttribute("src"));
+    });
+
+    scope.querySelectorAll("a[href$='.webp'], [data-pd-lightbox-src]").forEach(function (item) {
+      urls.push(item.getAttribute("href") || item.getAttribute("data-pd-lightbox-src"));
+    });
+
+    return urls;
+  }
+
+  function warmImage(url) {
+    if (!url || (prefetchedImages[url] && prefetchedImages[url] !== "queued")) {
+      return;
+    }
+
+    prefetchedImages[url] = "loading";
+    var image = new Image();
+    image.decoding = "async";
+    image.addEventListener("load", function () {
+      prefetchedImages[url] = "ready";
+      if (typeof image.decode === "function") {
+        image.decode().catch(function () {});
+      }
+    }, { once: true });
+    image.addEventListener("error", function () {
+      prefetchedImages[url] = "failed";
+    }, { once: true });
+    image.src = url;
+  }
+
+  function schedulePrefetch() {
+    if (prefetchScheduled || !prefetchQueue.length) {
+      return;
+    }
+
+    prefetchScheduled = true;
+    var run = function (deadline) {
+      prefetchScheduled = false;
+      var processed = 0;
+
+      while (
+        prefetchQueue.length &&
+        processed < 3 &&
+        (!deadline || deadline.didTimeout || deadline.timeRemaining() > 5)
+      ) {
+        warmImage(prefetchQueue.shift());
+        processed += 1;
+      }
+
+      schedulePrefetch();
+    };
+
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(run, { timeout: 900 });
+    } else {
+      window.setTimeout(run, 80);
+    }
+  }
+
+  function prefetchView(viewId) {
+    if (!viewId) {
+      return;
+    }
+
+    var view = document.getElementById(viewId);
+    collectImageUrls(view).forEach(function (url) {
+      if (url && !prefetchedImages[url]) {
+        prefetchedImages[url] = "queued";
+        prefetchQueue.push(url);
+      }
+    });
+    schedulePrefetch();
+  }
+
+  function prefetchViewNeighborhood(viewId) {
+    var index = viewSequence.indexOf(viewId);
+    prefetchView(viewId);
+    if (index >= 0) {
+      prefetchView(viewSequence[index + 1]);
+    }
+  }
+
+  function visibleViewId() {
+    var visibleView = document.querySelector("[data-wiki-view]:not([hidden])");
+    return visibleView ? visibleView.id : "";
+  }
+
+  window.addEventListener("microneedles:explore", function () {
+    prefetchViewNeighborhood("oral");
+  });
+
+  window.addEventListener("microneedles:view-change", function (event) {
+    prefetchViewNeighborhood(event.detail.viewId);
+  });
+
+  document.addEventListener("pointerover", function (event) {
+    var link = event.target.closest('a[href^="#"]');
+    var target = link ? document.getElementById(link.hash.slice(1)) : null;
+    var view = target ? target.closest("[data-wiki-view]") : null;
+    if (view) {
+      prefetchView(view.id);
+    }
+  });
+
+  document.addEventListener("focusin", function (event) {
+    var link = event.target.closest('a[href^="#"]');
+    var target = link ? document.getElementById(link.hash.slice(1)) : null;
+    var view = target ? target.closest("[data-wiki-view]") : null;
+    if (view) {
+      prefetchView(view.id);
+    }
+  });
+
+  window.addEventListener("load", function () {
+    var currentViewId = visibleViewId();
+    prefetchViewNeighborhood(currentViewId || "oral");
+  }, { once: true });
+
   var revealItems = document.querySelectorAll(".reveal");
 
   if (!("IntersectionObserver" in window) || reduceMotion.matches) {
