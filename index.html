@@ -76,11 +76,7 @@
   }
   .cover-stage {
     position: absolute;
-    top: 50%;
-    left: 0;
-    width: max(100vw, 177.7778svh);
-    aspect-ratio: 16 / 9;
-    transform: translateY(-50%);
+    inset: 0;
   }
   .cover-art-window {
     position: absolute;
@@ -105,33 +101,6 @@
     padding: 4.7rem 4rem 2.8rem 7.5%;
     color: var(--deep);
     pointer-events: none;
-    isolation: isolate;
-  }
-  .mobile-copy::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0 -2% -8rem 0;
-    background: linear-gradient(
-      90deg,
-      #f8f7f1 0%,
-      #f8f7f1 91%,
-      rgba(248, 247, 241, 0) 100%
-    );
-    -webkit-mask-image: linear-gradient(
-      180deg,
-      transparent 0%,
-      #000 13%,
-      #000 92%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      180deg,
-      transparent 0%,
-      #000 13%,
-      #000 92%,
-      transparent 100%
-    );
   }
   .mobile-copy__eyebrow {
     margin: 0 0 1.15rem;
@@ -202,9 +171,7 @@
       aspect-ratio: auto;
       align-self: stretch;
       margin-top: 0;
-      background:
-        radial-gradient(circle at 72% 66%, rgba(139, 161, 123, .2), transparent 48%),
-        var(--cream);
+      background: var(--cream);
     }
     .cover-stage {
       inset: 0;
@@ -214,19 +181,9 @@
       transform: none;
     }
     .cover-art-window {
-      inset: auto 0 0 0;
-      height: 58svh;
-      background: transparent;
-    }
-    .cover::after {
-      content: "";
-      position: absolute;
       inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background:
-        linear-gradient(180deg, var(--cream) 0%, rgba(248, 247, 241, .98) 25%, rgba(248, 247, 241, 0) 57%),
-        linear-gradient(0deg, rgba(248, 247, 241, .94) 0%, rgba(248, 247, 241, 0) 22%);
+      height: auto;
+      background: transparent;
     }
     .mobile-copy {
       position: absolute;
@@ -242,7 +199,6 @@
       background: none;
       pointer-events: none;
     }
-    .mobile-copy::before { content: none; }
     .mobile-copy__eyebrow {
       margin: 0 0 1.15rem;
       font-size: clamp(.6rem, 2.2vw, .78rem);
@@ -261,32 +217,17 @@
     }
     .cover-art {
       position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 225%;
-      height: auto;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       max-width: none;
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(0, 0, 0, .38) 7%,
-        #000 20%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(0, 0, 0, .38) 7%,
-        #000 20%
-      );
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
-      -webkit-mask-size: 100% 100%;
-      mask-size: 100% 100%;
+      object-fit: cover;
+      object-position: 72% center;
     }
     .explore {
       position: absolute;
       left: clamp(22px, 6vw, 42px);
-      top: 30%;
+      top: 72%;
       bottom: auto;
       width: auto;
       height: auto;
@@ -339,10 +280,11 @@
       object-position: center;
     }
     .mobile-copy {
-      top: 10%;
+      top: 13%;
+      left: 5.85%;
       width: 62%;
       min-height: 0;
-      padding: 2.6rem 2rem 2.4rem 5.85%;
+      padding: 0;
     }
     .mobile-copy__title { font-size: clamp(2.25rem, 5vw, 3.2rem); }
     .explore__label { display: inline-block; }
@@ -514,7 +456,7 @@
   </div>
   <div class="cover-stage">
     <div class="cover-art-window">
-      <img class="cover-art" src="assets/images/cover-microneedle.webp" width="1672" height="941" alt="微针贴片插画。" decoding="async" fetchpriority="high" draggable="false">
+      <img class="cover-art" src="assets/images/cover-microneedle.webp" width="1672" height="941" alt="浅绿色褶皱背景上的微针贴片插画。" decoding="async" fetchpriority="high" draggable="false">
     </div>
     <button class="explore" id="explore" type="button" aria-label="开始探索微针百科">
       <span class="explore__label" aria-hidden="true">开始探索&gt;&gt;&gt;</span>
