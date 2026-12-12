@@ -1223,6 +1223,56 @@ a.chapter-link:focus-visible {
   transform: translateY(4px);
 }
 
+.barrier-function-options {
+  margin-top: clamp(1.05rem, 2.2vh, 1.5rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.barrier-function-options[hidden] {
+  display: none;
+}
+
+.barrier-function-options button {
+  min-height: 2.9rem;
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: rgba(255, 253, 248, 0.5);
+  color: var(--ink);
+  font: 500 clamp(0.79rem, 0.9vw, 0.86rem)/1.25 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.barrier-function-options button span {
+  color: var(--ink-soft);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+.barrier-function-options button:hover,
+.barrier-function-options button:focus-visible,
+.barrier-function-options button[aria-pressed="true"] {
+  background: rgba(220, 231, 213, 0.56);
+}
+
+.barrier-function-options button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.barrier-function-options button[aria-pressed="true"] span {
+  color: var(--ink);
+}
+
 .barrier-copy.is-changing .barrier-title,
 .barrier-copy.is-changing .barrier-description {
   opacity: 0;
@@ -1573,6 +1623,14 @@ a.chapter-link:focus-visible {
   .barrier-description {
     font-size: 0.98rem;
     line-height: 1.68;
+  }
+
+  .barrier-function-options {
+    grid-template-columns: 1fr;
+  }
+
+  .barrier-function-options button {
+    min-height: 2.75rem;
   }
 
   .barrier-tools {

@@ -70,6 +70,10 @@
     var barrierStateNav = document.querySelector("[data-barrier-state-nav]");
     var barrierStepBack = document.querySelector("[data-barrier-step-back]");
     var barrierFunctionReset = document.querySelector("[data-barrier-function-reset]");
+    var barrierFunctionOptions = document.querySelector("[data-barrier-function-options]");
+    var barrierFunctionButtons = Array.prototype.slice.call(
+      document.querySelectorAll("[data-barrier-function-choice]")
+    );
     var initialDescription = barrierDescription
       ? barrierDescription.textContent.trim().replace(/\s+/g, " ")
       : "";
@@ -175,6 +179,20 @@
       }
     }
 
+    function updateFunctionOptions(stateName) {
+      if (!barrierFunctionOptions) {
+        return;
+      }
+
+      barrierFunctionOptions.hidden = stateName === DEMO_START;
+      barrierFunctionButtons.forEach(function (button) {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.barrierFunctionChoice === stateName)
+        );
+      });
+    }
+
     function focusControl(control) {
       if (control) {
         window.requestAnimationFrame(function () {
@@ -232,6 +250,7 @@
       }
 
       updateStateNavigation(nextState, isFunction);
+      updateFunctionOptions(nextState);
 
       if (options.updateHash !== false) {
         if (!document.getElementById("crossing-barrier").hidden) {
@@ -247,6 +266,8 @@
 
       if (options.focus === "needle") {
         focusControl(barrierNeedle);
+      } else if (options.focus === "functionOptions") {
+        focusControl(barrierFunctionButtons[0] || barrierStepBack);
       } else if (options.focus === "functions") {
         focusControl(barrierStepBack);
       } else if (options.focus === "back" && barrierStepBack) {
@@ -288,7 +309,7 @@
       var insertionDuration = reduceMotion.matches ? 0 : 560;
       insertionTimer = window.setTimeout(function () {
         applyDemoState(DEMO_INSERTED, {
-          focus: "functions"
+          focus: "functionOptions"
         });
       }, insertionDuration);
     }
@@ -353,7 +374,7 @@
       if (pointerState === DEMO_START && progress >= 0.3) {
         applyDemoState(DEMO_INSERTED, {
           updateHash: false,
-          focus: "functions"
+          focus: "functionOptions"
         });
       } else {
         applyDemoState(DEMO_START, {
@@ -420,6 +441,15 @@
     if (barrierFunctionReset) {
       barrierFunctionReset.addEventListener("click", resetFunctionDemo);
     }
+
+    barrierFunctionButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyDemoState(button.dataset.barrierFunctionChoice, {
+          updateHash: true,
+          focus: "reset"
+        });
+      });
+    });
 
     function applyBarrierHash(hash) {
       if (isFunctionState(hash)) {
